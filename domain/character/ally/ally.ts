@@ -2,7 +2,7 @@ import { Attack } from "../attack.ts"
 import { Defense } from "../defense.ts"
 import { HitPoint } from "../hp.ts"
 import { Speed } from "../speed.ts"
-import { Character } from "../character.ts"
+import type { Character } from "../character.ts"
 
 // ステータスをまとめて持ち、新しい自身を作ることを責務とする。
 
