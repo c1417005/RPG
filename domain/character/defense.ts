@@ -6,12 +6,12 @@ export class Defense{
     constructor(value:number){
         if (value < Defense.MIN){
             throw new RangeError(
-                `Defenseは{this.MIN}以上にしてください`
+                `Defenseは${Defense.MIN}以上にしてください`
             )
         }
         if (value > Defense.MAX){
             throw new RangeError(
-                `Defenseは{this.MAX}以下にしてください`
+                `Defenseは${Defense.MAX}以下にしてください`
             )
         }
         this.DefenseAmount = value

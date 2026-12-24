@@ -6,13 +6,13 @@ export class Speed {
     constructor(value:number){
         if (value < Speed.MIN){
             throw new RangeError(
-                `HPは{HitPoint.MIN}以上にしてください。`
+                `HPは${Speed.MIN}以上にしてください。`
             )
         }
 
         if (value > Speed.MAX){
             throw new RangeError(
-                `HPは{HitPoint.MAX}以下にしてください。`
+                `HPは${Speed.MAX}以下にしてください。`
             )
         }
 

@@ -6,13 +6,13 @@ export class HitPoint {
     constructor(value: number) {
         if (value < HitPoint.MIN) {
             throw new RangeError(
-                `HPは{HitPoint.MIN}以上にしてください。`
+                `HPは${HitPoint.MIN}以上にしてください。`
             )
         }
 
         if (value > HitPoint.MAX) {
             throw new RangeError(
-                `HPは{HitPoint.MAX}以下にしてください。`
+                `HPは${HitPoint.MAX}以下にしてください。`
             )
         }
 

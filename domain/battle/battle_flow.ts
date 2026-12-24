@@ -17,7 +17,7 @@ class BattleFlow {
     }
 
     order(cha1: character, cha2: character): [character, character] {
-        if (cha2.Speed.SpeedAmount >= cha1.Speed.SpeedAmount) {
+        if (cha2.Speed.SpeedAmount > cha1.Speed.SpeedAmount) {
             return [cha2, cha1]
         }
         return [cha1, cha2]
@@ -34,7 +34,7 @@ class BattleFlow {
         console.log(`${firstPlayer.NAME}の攻撃！`)
         const damaged = NormalAttackDamageCalclator.damagecalc(firstPlayer, secondPlayer);
 
-        // console.log(`${secondPlayer}の反撃！`)
+        // console.log(`${secondPlayer.Name}の反撃！`)
 
 
 
