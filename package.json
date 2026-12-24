@@ -1,0 +1,10 @@
+{
+  "type": "module",
+  "private": true,
+  "allowImportingTsExtensions": true,
+  "noEmit": true,
+  "scripts": {
+    "build": "tsc",
+    "start": "node domain/battle/battle_flow.ts"
+  }
+}
