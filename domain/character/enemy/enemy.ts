@@ -1,23 +1,24 @@
 import { Attack } from "../attack.ts"
+import { Character } from "../character.ts"
 import { Defense } from "../defense.ts"
 import { HitPoint } from "../hp.ts"
 import { Speed } from "../speed.ts"
 
 // ステータスをまとめて持ち、新しい自身を作ることを責務とする。
 
-export class Enemy {
+export class Enemy implements Character{
     readonly NAME: string
     readonly ATTACK: Attack
-    readonly Defense: Defense
-    readonly Speed: Speed
+    readonly DEFENSE: Defense
+    readonly SPEED: Speed
     readonly HITPOINT: HitPoint
 
     //外からnew Enemy で作れなくする
     private constructor(name: string, attack: Attack, defense: Defense, speed: Speed, hitpoint: HitPoint) {
           this.NAME = name
           this.ATTACK = attack
-          this.Defense = defense
-          this.Speed = speed
+          this.DEFENSE = defense
+          this.SPEED = speed
           this.HITPOINT = hitpoint
       }
 
@@ -26,7 +27,7 @@ export class Enemy {
     }
 
     takeDamage(amount: number): Enemy {
-          return new Enemy(this.NAME, this.ATTACK, this.Defense, this.Speed, this.HITPOINT.damage(amount));
+          return new Enemy(this.NAME, this.ATTACK, this.DEFENSE, this.SPEED, this.HITPOINT.damage(amount));
       }
 
 }

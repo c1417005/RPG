@@ -1,15 +1,15 @@
 import { Ally } from "../character/ally/ally.ts";
+import type { Character } from "../character/character.ts";
 import { Enemy } from "../character/enemy/enemy.ts";
 import type { DamageCalculator } from "../damagecalclator/damage_calculator.ts";
 import { NormalAttackDamageCalclator } from "../damagecalclator/normal_attack_damage_calclator.ts";
 
-type character = Ally | Enemy
 
 class BattleFlow {
     static turn: number;
     static ally: Ally;
     static enemy: Enemy;
-    static character: character;
+    static Character: Character;
     private readonly damageCalculator : DamageCalculator
     
 
@@ -20,14 +20,14 @@ class BattleFlow {
         return { ally1, enemy1 }
     }
 
-    order(cha1: character, cha2: character): [character, character] {
-        if (cha2.Speed.SpeedAmount > cha1.Speed.SpeedAmount) {
+    order(cha1: Character, cha2: Character): [Character, Character] {
+        if (cha2.SPEED.SpeedAmount > cha1.SPEED.SpeedAmount) {
             return [cha2, cha1]
         }
         return [cha1, cha2]
     }
 
-    // select(from:character,to:character):void{
+    // select(from:Character,to:Character):void{
     //      console.log(`${from}が${to}に攻撃!`)
     // }
 
@@ -38,12 +38,12 @@ class BattleFlow {
         this.damageCalculator = damageCalculator;
     }
 
-    battle(cha1: character, cha2: character) {
+    battle(cha1: Character, cha2: Character) {
         console.log("バトルスタート")
         const [firstPlayer, secondPlayer] = this.order(cha1, cha2)
 
         console.log(`${firstPlayer.NAME}の攻撃！`)
-        const damage = this.damageCalculator.calc(firstPlayer.ATTACK, secondPlayer.Defense);
+        const damage = this.damageCalculator.calc(firstPlayer.ATTACK, secondPlayer.DEFENSE);
 
         console.log(`${secondPlayer.NAME}に${damage}のダメージ`)
         // console.log(`${secondPlayer.Name}の反撃！`)
