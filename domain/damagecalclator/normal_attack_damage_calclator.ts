@@ -1,14 +1,13 @@
-import { Ally } from "../character/ally/ally.ts";
-import { Enemy } from "../character/enemy/enemy.ts";
+import { Attack } from "../character/attack.ts";
+import { Defense } from "../character/defense.ts";
+import type { DamageCalculator } from "./damage_calculator.ts";
 
-type character = Ally | Enemy
+export class NormalAttackDamageCalclator implements DamageCalculator {
 
-export class NormalAttackDamageCalclator {
-
-    static damagecalc(from: character, to: character) {
-        const calcedDamage = Math.max(0, from.ATTACK.AttackAmount - to.Defense.DefenseAmount / 2);
-        console.log(`${to.NAME}に${calcedDamage}のダメージ`);
-        return to.takeDamage(calcedDamage)
+    calc(attack: Attack, defense: Defense): number {
+        const halfDefence: number = Math.floor(defense.DefenseAmount / 2)
+        const rawDamage: number = attack.AttackAmount - halfDefence
+        const damage: number = Math.max(0, rawDamage)
+        return damage
     }
-
 }
