@@ -1,7 +1,7 @@
 export class Speed {
     static readonly MIN = 1;
     static readonly MAX = 999;
-    readonly HitPointAmount: number;
+    readonly SpeedAmount: number;
 
     constructor(value:number){
         if (value < Speed.MIN){
@@ -16,7 +16,7 @@ export class Speed {
             )
         }
 
-        this.HitPointAmount = value;
+        this.SpeedAmount = value;
     }
 
     
